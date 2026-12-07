@@ -3,7 +3,7 @@ service cloud.firestore {
  match /databases/{database}/documents {
   function signedIn(){return request.auth != null;}
   // Ganti email ini dengan email admin yang dibuat di Firebase Authentication.
-  function isAdmin(){return signedIn() && request.auth.token.email == "GANTI_DENGAN_EMAIL_ADMIN";}
+  function isAdmin(){return signedIn() && request.auth.token.email == "admin-fadli@rfy.group.com";}
   match /categories/{id}{allow read:if true;allow write:if isAdmin();}
   match /products/{id}{allow read:if true;allow write:if isAdmin();}
   match /settings/{id}{allow read:if true;allow write:if isAdmin();}
