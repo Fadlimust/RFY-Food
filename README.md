@@ -61,3 +61,9 @@ Paket ini mempertahankan Firestore dan Firebase Authentication. Foto produk meng
 - **Apps Script tidak menerima permintaan:** pastikan deployment Web App memakai Execute as **Me**, akses **Anyone**, dan sudah dibuat **New version** setelah mengganti `Code.gs`.
 - **Drive tidak mengizinkan tautan publik:** periksa pengaturan berbagi akun Google atau kebijakan organisasi.
 - **Tidak ada respons setelah 90 detik:** pastikan website dibuka melalui HTTPS, bukan `file://`, dan periksa deployment Apps Script.
+
+
+## Kontak WhatsApp pelanggan
+Di Firestore, buka dokumen `settings/store`. Isi field `whatsapp`, `whatsapp2`, dan `whatsapp3` (tipe string) dengan nomor format internasional tanpa tanda plus atau spasi, misalnya `62812...`. `whatsapp` menjadi tujuan tombol Hubungi Admin dan Kontak Admin 1. Kontak 2 dan 3 ditampilkan jika nomornya sudah diisi. Tautan Admin Console tidak lagi ditampilkan di footer pelanggan.
+
+Jika Firestore gagal membaca koleksi produk, halaman sekarang menampilkan pesan error di area menu, bukan terus menampilkan “Memuat menu…”.
