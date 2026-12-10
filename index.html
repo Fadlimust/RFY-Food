@@ -1,0 +1,31 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RFY Food</title><link rel="icon" href="assets/rfy-logo.png"><link rel="stylesheet" href="styles.css"></head><body>
+<header><a class="logo" href="#"><img src="assets/rfy-logo.png" alt="RFY Food"></a><nav><a href="#menu">Menu</a><a href="#cara">Cara pesan</a></nav><button id="cartBtn">Keranjang <b id="count">0</b></button></header>
+<main><section class="hero"><div><span class="eyebrow">HANGAT • LEZAT • PRAKTIS</span><h1>Lagi lapar?<br><em>RFY-in aja.</em></h1><p>Makanan favorit untuk menemani harimu. Pilih menu, tentukan cara menerima pesanan, lalu kami siapkan.</p><a class="primary" href="#menu">Lihat menu ↗</a><small id="connectionState" aria-live="polite">Menghubungkan ke RFY Food…</small></div><div class="hero-art" role="img" aria-label="Ilustrasi semangkuk bakso hangat"><div class="hero-art-visual"><span class="steam steam-one"></span><span class="steam steam-two"></span><div class="hero-bowl"><span class="meatball ball-one"></span><span class="meatball ball-two"></span><span class="meatball ball-three"></span><span class="garnish"></span></div></div><span class="hero-art-caption">Hangat • Lezat • Dibuat dengan hati</span></div></section>
+<section id="menu" class="wrap"><div class="section-head"><div><span class="eyebrow">PILIHAN HARI INI</span><h2>Menu yang bikin <em>mood naik.</em></h2></div><input id="search" placeholder="Cari makanan..."></div><div id="categories" class="chips"></div><div id="menuFeedback" class="menu-feedback" aria-live="polite"></div><div id="products" class="products" aria-live="polite">Memuat menu…</div></section>
+<section id="cara" class="wrap order-help"><h2>Pesan dalam 3 langkah</h2><p>Pilih menu, atur pesanan, lalu konfirmasi ke admin.</p><a id="contactOrder" class="primary" href="https://wa.me/6288220534297?s=t" target="_blank" rel="noopener">Hubungi Admin via WhatsApp ↗</a><small>Untuk pertanyaan atau pemrosesan pesanan, hubungi admin RFY Food.</small></section></main>
+<footer><img src="assets/rfy-logo.png" alt="RFY Food"><p>Makan enak, pesan lebih mudah.</p><h3>Kontak Admin</h3><div id="adminContacts" class="admin-contacts">
+<a class="contact-link" href="https://wa.me/6281546477943?s=t" target="_blank" rel="noopener">Kontak Admin 1 <span>Hubungi via WhatsApp ↗</span></a>
+<a class="contact-link" href="https://wa.me/6285793467861?s=t" target="_blank" rel="noopener">Kontak Admin 2 <span>Hubungi via WhatsApp ↗</span></a>
+<a class="contact-link" href="https://wa.me/62882002838800?s=t" target="_blank" rel="noopener">Kontak Admin 3 <span>Hubungi via WhatsApp ↗</span></a>
+</div></footer>
+<div id="shade" class="shade hidden"></div><aside id="drawer" class="drawer"><h2>Keranjang <button id="closeCart">×</button></h2><div id="cartItems"></div><p>Subtotal <b id="subtotal">Rp0</b></p><button id="goCheckout">Lanjut checkout</button></aside>
+<dialog id="checkout"><form id="checkoutForm"><h2>Detail pesanan</h2><label>Nama<input name="name" required></label><label>Nomor WhatsApp<input name="phone" required></label><label>Metode<input name="fulfillment" value="pickup" required></label><label>Alamat<textarea name="address"></textarea></label><label>Waktu<input name="orderType" value="now"></label><label>Catatan<textarea name="notes"></textarea></label><button>Kirim pesanan</button><button type="button" id="closeCheckout">Batal</button></form></dialog>
+<dialog id="success"><h2>Pesanan tercatat</h2><p id="orderNo"></p><a id="waLink" target="_blank" rel="noopener">Konfirmasi WhatsApp</a><button id="done">Tutup</button></dialog><script>
+window.__rfyAppBooted = false;
+window.__rfyBootTimer = setTimeout(function () {
+  if (window.__rfyAppBooted) return;
+  var state = document.getElementById("connectionState");
+  var menu = document.getElementById("products");
+  var feedback = document.getElementById("menuFeedback");
+  if (state) state.textContent = "Aplikasi belum berhasil dijalankan.";
+  if (menu) menu.innerHTML = "";
+  if (feedback) feedback.innerHTML = `
+    <div class="load-error" role="alert">
+      <b>Aplikasi menu belum berhasil dijalankan.</b>
+      <p>Browser belum berhasil memuat app.js atau library Firebase.</p>
+      <small>Periksa koneksi internet, lalu muat ulang halaman. Jika terus terjadi, periksa file app.js dan firebase-init.js di GitHub.</small>
+      <button type="button" onclick="location.reload()">Muat ulang halaman</button>
+    </div>`;
+}, 10000);
+</script>
+<script type="module" src="app.js"></script></body></html>
